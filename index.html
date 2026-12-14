@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#e8d8bd">
 <meta name="description" content="Hands-on print layout controls with original copperplate and letterpress illustration.">
-<title>Mezzotint Rail UI</title><link rel="stylesheet" href="./gallery.css"><script type="module" src="./crop-chase/crop-chase.js"></script>
+<title>Mezzotint Rail UI</title><link rel="stylesheet" href="./gallery.css"><script type="module" src="./mezzotint-rail-ui.js"></script>
 </head><body>
 <header>
  <span class="kicker">MEZZOTINT RAIL · PLATE ROOM STUDIES</span>
@@ -13,7 +13,10 @@
 <main>
  <section aria-labelledby="editor-title"><div class="entry-head"><div><div class="kicker">01 · CROPPING STATION</div><h2 id="editor-title">Trim the engraved proof</h2></div><a href="./crop-chase/">Standalone demo</a></div>
  <mezzotint-crop-chase></mezzotint-crop-chase></section>
- <section class="next" aria-labelledby="notebook-title"><h2 id="notebook-title">Printer's notebook</h2><p>Next studies, not yet implemented.</p><dl><dt>Proof Rack</dt><dd>Reorder image proofs with pointer-free move controls and stable IDs.</dd><dt>Proof Comparator</dt><dd>Inspect two proof revisions without replacing the original or losing position.</dd></dl></section>
+ <section class="next" aria-labelledby="rack-title"><div class="entry-head"><div><div class="kicker">02 · PROOF RACK</div><h2 id="rack-title">Arrange review order</h2></div><a href="./proof-rack/">Standalone demo</a></div>
+ <mezzotint-proof-rack></mezzotint-proof-rack></section>
+ <section class="next" aria-labelledby="ticket-title"><div class="entry-head"><div><div class="kicker">03 · IMPRESSION TICKET</div><h2 id="ticket-title">Mark a proof for the queue</h2></div><a href="./impression-ticket/">Standalone demo</a></div>
+ <form><mezzotint-impression-ticket name="queue" value="plate-07"></mezzotint-impression-ticket></form></section>
 </main>
 <footer>Original vector artwork and control code · <a href="./LICENSE">MIT</a></footer>
 </body></html>
