@@ -60,7 +60,9 @@ try{
     }
     throw Error('Page never loaded: '+path);
   };
-  await cdp('Runtime.enable');await open('/');
+  await cdp('Runtime.enable');
+  await cdp('Emulation.setDeviceMetricsOverride',{width:1240,height:960,deviceScaleFactor:1,mobile:false});
+  await open('/');
   assert.equal(await run("['crop-chase','proof-rack','impression-ticket'].every(n=>!!document.querySelector('mezzotint-'+n)?.shadowRoot)"),true);
   await open('/crop-chase/');
   await cdp('Page.bringToFront');await cdp('Emulation.setFocusEmulationEnabled',{enabled:true});
@@ -87,15 +89,21 @@ try{
   assert.equal(await run('left.getAttribute("aria-valuetext")'),'19 percent');
   await key('End','End',35);assert.equal(await run('crop.bounds.left'),75);
   await run("(crop.bounds={left:18,top:16,right:83,bottom:86},events.length=0,scrollPlate())");
-  const mouse=async(type,[x,y],buttons)=>cdp('Input.dispatchMouseEvent',{type,x,y,button:type==='mouseMoved'?'none':'left',buttons,clickCount:1});
+  const mouse=async(type,[x,y],buttons)=>cdp('Input.dispatchMouseEvent',{type,x,y,button:'left',buttons,clickCount:1});
   await mouse('mousePressed',await run('pos(18,16)'),1);
   assert.equal(await run('shadow.querySelector("section").dataset.grab'),'nw');
   assert.deepEqual(await run('crop.bounds'),{left:18,top:16,right:83,bottom:86});
-  await mouse('mouseMoved',await run('pos(34,27)'),1);
-  // Chromium may coalesce a move packet until the next animation frame.
-  await run('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
   const desktop={left:34,top:27,right:83,bottom:86};
-  assert.deepEqual(await run('crop.bounds'),desktop);
+  // Headless Chrome may compress consecutive compositor pointer samples. Wait for
+  // the observed application draft without bypassing the real pointer path.
+  await mouse('mouseMoved',await run('pos(34,27)'),1);
+  let seen=await run('crop.bounds');
+  for(let sample=0;sample<12&&(seen.left!==desktop.left||seen.top!==desktop.top);sample++){
+    await delay(40);
+    if(sample%3===2)await mouse('mouseMoved',await run('pos(34,27)'),1);
+    seen=await run('crop.bounds');
+  }
+  assert.deepEqual(seen,desktop);
   const expectedPixels=await run('[...Object.values(crop.toPixels(720,380))]');
   assert.deepEqual(await run('attrs()'),expectedPixels);
   assert.deepEqual(await run('proof.getAttribute("viewBox").split(" ").map(Number)'),expectedPixels);
