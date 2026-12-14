@@ -1,0 +1,24 @@
+{
+  "name": "@brajesh31-dev/mezzotint-rail-ui-proof-rack",
+  "version": "1.0.0",
+  "description": "Keyboard-friendly ordering of print proofs",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brajesh31-dev/mezzotint-rail-ui.git",
+    "directory": "proof-rack"
+  },
+  "exports": {
+    ".": "./proof-rack.js"
+  },
+  "files": [
+    "proof-rack.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}
