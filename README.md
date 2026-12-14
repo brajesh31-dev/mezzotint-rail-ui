@@ -1,11 +1,18 @@
 # Mezzotint Rail UI
 
+![An original etched bridge proof in an engraved copperplate frame](assets/copper-proof.svg)
+
 An original print-layout instrument set. Crop Chase edits a crop, Proof Rack reorders review proofs, and Impression Ticket contributes a queue mark to a form. Each component can be used independently.
+
+[Live gallery](https://brajesh31-dev.github.io/mezzotint-rail-ui/) · [Architecture](docs/ARCHITECTURE.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Release guide](RELEASE.md)
+
+## Contents
 
 - [Open a proof](#open-a-proof)
 - [Use the crop editor](#use-the-crop-editor)
 - [Order proofs](#order-proofs)
 - [Queue a proof](#queue-a-proof)
+- [Install from GitHub Packages](#install-from-github-packages)
 - [Check the packages](#check-the-packages)
 
 ## Open a proof
@@ -52,6 +59,18 @@ Import `./proof-rack/proof-rack.js` and mount `<mezzotint-proof-rack></mezzotint
 ```
 
 The reflected Boolean `queued` property determines whether the ticket contributes a named `FormData` value. `value` defaults to `proof`; use a stable proof identifier on each ticket. A required unchecked ticket is invalid until checked. Disabled tickets are omitted; resetting the form restores the initial checked state. A user toggle emits a composed, bubbling `mezzotint-ticket` with `{queued,value}`; setting the property is silent. The stamp and seal are decorative. [Try the isolated route](./impression-ticket/).
+
+## Install from GitHub Packages
+
+Authenticate the `@brajesh31-dev` scope for GitHub Packages and install the tool you need:
+
+~~~sh
+npm install @brajesh31-dev/mezzotint-rail-ui-crop-chase
+npm install @brajesh31-dev/mezzotint-rail-ui-proof-rack
+npm install @brajesh31-dev/mezzotint-rail-ui-impression-ticket
+~~~
+
+Install `@brajesh31-dev/mezzotint-rail-ui` instead for a single import registering the three tags. Use the component modules in a browser; if rendering on the server, register during hydration.
 
 ## Check the packages
 
