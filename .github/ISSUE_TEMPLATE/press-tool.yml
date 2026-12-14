@@ -1,0 +1,22 @@
+name: Press control problem
+description: Report an issue with the crop, proof order or queue ticket.
+title: "[Bug]: "
+body:
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Affected tool
+      options:
+        - Crop Chase
+        - Proof Rack
+        - Impression Ticket
+        - Gallery or package
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Expected behavior and steps to reproduce
+      description: Include exact version, route, browser, keyboard/touch, reduced motion and form behavior if relevant.
+    validations:
+      required: true
