@@ -92,6 +92,8 @@ try{
   assert.equal(await run('shadow.querySelector("section").dataset.grab'),'nw');
   assert.deepEqual(await run('crop.bounds'),{left:18,top:16,right:83,bottom:86});
   await mouse('mouseMoved',await run('pos(34,27)'),1);
+  // Chromium may coalesce a move packet until the next animation frame.
+  await run('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
   const desktop={left:34,top:27,right:83,bottom:86};
   assert.deepEqual(await run('crop.bounds'),desktop);
   const expectedPixels=await run('[...Object.values(crop.toPixels(720,380))]');
@@ -113,6 +115,7 @@ try{
     await cdp('Input.dispatchTouchEvent',{type,touchPoints:a===undefined?[]:[{x,y,id:0}]});
   };
   await touch('touchStart',83,86);await touch('touchMove',70,69);
+  await run('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
   const draft={left:18,top:16,right:70,bottom:69},original={left:18,top:16,right:83,bottom:86};
   assert.deepEqual(await run('crop.bounds'),draft);
   await touch('touchCancel');
