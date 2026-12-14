@@ -61,7 +61,7 @@ try{
     throw Error('Page never loaded: '+path);
   };
   await cdp('Runtime.enable');await open('/');
-  assert.equal(await run("!!document.querySelector('mezzotint-crop-chase')?.shadowRoot"),true);
+  assert.equal(await run("['crop-chase','proof-rack','impression-ticket'].every(n=>!!document.querySelector('mezzotint-'+n)?.shadowRoot)"),true);
   await open('/crop-chase/');
   await cdp('Page.bringToFront');await cdp('Emulation.setFocusEmulationEnabled',{enabled:true});
   const setup=`window.crop=document.querySelector('mezzotint-crop-chase');window.shadow=crop.shadowRoot;
@@ -126,12 +126,89 @@ try{
   assert.equal(await run('shadow.getAnimations().length'),0);
   assert.equal(await run('document.documentElement.scrollWidth<=innerWidth'),true);
   assert.equal(await run('shadow.querySelector("[role=status]").textContent'),'Crop set. 54 percent wide, 49 percent tall.');
+  const tapAt=async ([x,y])=>{
+    await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:0}]});
+    await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    await delay(70);
+  };
+  const coords=`el=>(el.scrollIntoView({block:'center'}),[el.getBoundingClientRect().x+el.offsetWidth/2,el.getBoundingClientRect().y+el.offsetHeight/2])`;
+  await open('/proof-rack/');
+  assert.equal(await run('!!customElements.get("mezzotint-proof-rack")&&!customElements.get("mezzotint-crop-chase")'),true);
+  await run(`window.rack=document.querySelector('mezzotint-proof-rack');window.rroot=rack.shadowRoot;
+    window.rackEvents=[];rack.addEventListener('mezzotint-order',e=>rackEvents.push([e.detail,e.bubbles,e.composed]));
+    window.domOrder=()=>[...rroot.querySelectorAll('li[data-id]')].map(l=>l.dataset.id);
+    window.buttonOf=(id,dir)=>rroot.querySelector('li[data-id="'+id+'"] [data-direction="'+dir+'"]');
+    window.firstArt=rroot.querySelector('li[data-id="bridge"] .preview').innerHTML;
+    window.getCoords=${coords};
+    window.focused=buttonOf('quay',-1);focused.focus();`);
+  await key(' ','Space',32);
+  const newOrder=['quay','bridge','mast'];
+  assert.deepEqual(await run('rack.order'),newOrder);
+  assert.deepEqual(await run('domOrder()'),newOrder);
+  assert.equal(await run('rroot.activeElement===focused'),true);
+  assert.equal(await run('focused.getAttribute("aria-disabled")'),'true');
+  assert.deepEqual(await run('rackEvents'),[[{order:newOrder,moved:'quay',from:1,to:0},true,true]]);
+  assert.match(await run('rroot.querySelector("[role=status]").textContent'),/Quay study is now 1 of 3/);
+  await tapAt(await run('getCoords(buttonOf("bridge",1))'));
+  assert.deepEqual(await run('rack.order'),['quay','mast','bridge']);
+  assert.equal(await run('rroot.getAnimations().length'),0);
+  await run('rack.order=["bridge","mast","quay"]');
+  assert.equal(await run(`rroot.querySelector('li[data-id="bridge"] .preview').innerHTML===firstArt`),true);
+  assert.equal(await run('rackEvents.length'),2);
+  assert.equal(await run('document.documentElement.scrollWidth<=innerWidth'),true);
+
+  if(process.env.RACK_SHOT){
+    const {data}=await cdp('Page.captureScreenshot',{format:'png'});
+    await import('node:fs/promises').then(fs=>fs.writeFile(process.env.RACK_SHOT,Buffer.from(data,'base64')));
+  }
+  await open('/impression-ticket/');
+  assert.equal(await run('!!customElements.get("mezzotint-impression-ticket")&&!customElements.get("mezzotint-proof-rack")'),true);
+  await run(`window.ticket=document.querySelector('mezzotint-impression-ticket');window.troot=ticket.shadowRoot;
+    window.check=troot.querySelector('input');window.form=document.querySelector('form');
+    window.ticketEvents=[];ticket.addEventListener('mezzotint-ticket',e=>ticketEvents.push([e.detail,e.bubbles,e.composed]));
+    window.getCoords=${coords};check.focus();`);
+  assert.equal(await run('form.checkValidity()'),false);
+  assert.equal(await run('new FormData(form).has("queue")'),false);
+  await key(' ','Space',32);
+  assert.equal(await run('ticket.queued&&form.checkValidity()'),true);
+  assert.equal(await run('new FormData(form).get("queue")'),'plate-07');
+  assert.deepEqual(await run('ticketEvents'),[[{queued:true,value:'plate-07'},true,true]]);
+  await run('form.reset()');
+  assert.equal(await run('ticket.queued'),false);
+  assert.equal(await run('ticketEvents.length'),1);
+  await tapAt(await run('getCoords(check)'));
+  assert.equal(await run('new FormData(form).get("queue")'),'plate-07');
+  assert.equal(await run('(getComputedStyle(troot.querySelector(".seal")).opacity,troot.getAnimations().length)'),0);
+  await run('ticket.setAttribute("disabled","")');
+  assert.equal(await run('check.disabled'),true);
+  assert.equal(await run('new FormData(form).has("queue")'),false);
+  assert.equal(await run('document.documentElement.scrollWidth<=innerWidth'),true);
+
+  await cdp('Emulation.setDeviceMetricsOverride',{width:1080,height:960,deviceScaleFactor:1,mobile:false});
+  await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+  await cdp('Emulation.setTouchEmulationEnabled',{enabled:false});
+  await open('/impression-ticket/');
+  const stamp=await run(`(()=>{
+    const control=document.querySelector('mezzotint-impression-ticket'),root=control.shadowRoot;
+    const press=root.querySelector('.press'),seal=root.querySelector('.seal');
+    const first=getComputedStyle(press).transform;
+    getComputedStyle(seal).opacity;root.querySelector('input').click();getComputedStyle(seal).opacity;
+    const p=press.getAnimations()[0],a=seal.getAnimations().find(x=>x.transitionProperty==='opacity');
+    if(!p||!a)return null;
+    p.pause();a.pause();p.currentTime=120;a.currentTime=120;
+    const down=getComputedStyle(press).transform,unmarked=Number(getComputedStyle(seal).opacity);
+    p.currentTime=263;a.currentTime=263;
+    const marked=Number(getComputedStyle(seal).opacity);
+    p.finish();a.finish();
+    return {moved:down!==first,unmarked,marked};
+  })()`);
+  assert.ok(stamp?.moved&&stamp.unmarked===0&&stamp.marked>0,'Stamp motion leads the deposited print');
   assert.deepEqual(exceptions,[]);
   if(process.env.SCREENSHOT){
     const {data}=await cdp('Page.captureScreenshot',{format:'png'});
     await import('node:fs/promises').then(fs=>fs.writeFile(process.env.SCREENSHOT,Buffer.from(data,'base64')));
   }
-  console.log('Verified gallery and isolated crop editor: programmatic and pixel geometry, native keyboard clamp, pointer draft/commit and preview, mobile touch cancel/commit, and reduced motion.');
+  console.log('Verified gallery and isolated crop editor: programmatic and pixel geometry, native keyboard clamp, pointer draft/commit, crop proof, focus-retaining proof order, form submission/reset/required/disabled, stamp timing, mobile touch, and reduced motion.');
 }finally{
   ws?.close();
   if(chrome.exitCode===null)chrome.kill();
