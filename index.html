@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#e8d8bd">
+<meta name="description" content="Hands-on print layout controls with original copperplate and letterpress illustration.">
+<title>Mezzotint Rail UI</title><link rel="stylesheet" href="./gallery.css"><script type="module" src="./crop-chase/crop-chase.js"></script>
+</head><body>
+<header>
+ <span class="kicker">MEZZOTINT RAIL · PLATE ROOM STUDIES</span>
+ <h1>Mezzotint<br>Rail</h1>
+ <p class="intro">Browser-native tools for setting a print. Copper edge grips, engraved tide lines, and a separate proof show exactly what the editor changes.</p>
+ <svg class="signet" viewBox="0 0 110 110" aria-hidden="true"><path d="M19 7H91L103 19V91L91 103H19L7 91V19Z" fill="#735044" stroke="#3b2b26" stroke-width="2"/><path d="M23 15H87L95 23V87L87 95H23L15 87V23Z" fill="none" stroke="#e3bd86"/><path d="M32 47V32H47M63 32H78V47M78 63V78H63M47 78H32V63" fill="none" stroke="#f2d4a0" stroke-width="2"/><path d="M39 67Q54 49 72 64M44 55Q55 38 68 52" stroke="#d5a37b" fill="none" stroke-width="1.2"/></svg>
+</header>
+<main>
+ <section aria-labelledby="editor-title"><div class="entry-head"><div><div class="kicker">01 · CROPPING STATION</div><h2 id="editor-title">Trim the engraved proof</h2></div><a href="./crop-chase/">Standalone demo</a></div>
+ <mezzotint-crop-chase></mezzotint-crop-chase></section>
+ <section class="next" aria-labelledby="notebook-title"><h2 id="notebook-title">Printer's notebook</h2><p>Next studies, not yet implemented.</p><dl><dt>Proof Rack</dt><dd>Reorder image proofs with pointer-free move controls and stable IDs.</dd><dt>Proof Comparator</dt><dd>Inspect two proof revisions without replacing the original or losing position.</dd></dl></section>
+</main>
+<footer>Original vector artwork and control code · <a href="./LICENSE">MIT</a></footer>
+</body></html>
