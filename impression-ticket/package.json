@@ -1,0 +1,24 @@
+{
+  "name": "@brajesh31-dev/mezzotint-rail-ui-impression-ticket",
+  "version": "1.0.0",
+  "description": "Named form-associated print queue control",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brajesh31-dev/mezzotint-rail-ui.git",
+    "directory": "impression-ticket"
+  },
+  "exports": {
+    ".": "./impression-ticket.js"
+  },
+  "files": [
+    "impression-ticket.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}
