@@ -1,10 +1,12 @@
 # Mezzotint Rail UI
 
-An original print-layout instrument set. **Crop Chase is implemented.** Proof Rack and Proof Comparator are concept notes in the gallery, not shipped components.
+An original print-layout instrument set. Crop Chase edits a crop, Proof Rack reorders review proofs, and Impression Ticket contributes a queue mark to a form. Each component can be used independently.
 
 - [Open a proof](#open-a-proof)
 - [Use the crop editor](#use-the-crop-editor)
-- [Check the package](#check-the-package)
+- [Order proofs](#order-proofs)
+- [Queue a proof](#queue-a-proof)
+- [Check the packages](#check-the-packages)
 
 ## Open a proof
 
@@ -34,7 +36,24 @@ The edges are whole percentages of original width or height. The editor prevents
 
 A native input or ongoing corner drag emits bubbling, composed `mezzotint-input` with the draft bounds. Finishing the operation emits `mezzotint-change`. An interrupted corner drag restores its previous bounds and emits `mezzotint-cancel` if it had changed. Keyboard callers use the labeled native ranges; decorative brass lift and settle are bypassed in reduced motion.
 
-## Check the package
+## Order proofs
+
+Import `./proof-rack/proof-rack.js` and mount `<mezzotint-proof-rack></mezzotint-proof-rack>`. Supply a list through the `items` property: up to twelve `{id,label,note}` objects with nonempty, distinct IDs. Read or replace `order` with a list containing each current ID once. The native Up and Down buttons move one row, announce its new position, keep focus on the activated button, and emit a composed, bubbling `mezzotint-order` with `{order,moved,from,to}` (indexes are zero-based). Programmatic list or order updates are silent. [Try the isolated route](./proof-rack/).
+
+## Queue a proof
+
+```html
+<script type="module" src="./impression-ticket/impression-ticket.js"></script>
+<form>
+  <mezzotint-impression-ticket name="queue" value="plate-07" required>
+    <span slot="label">Queue copper proof 07</span>
+  </mezzotint-impression-ticket>
+</form>
+```
+
+The reflected Boolean `queued` property determines whether the ticket contributes a named `FormData` value. `value` defaults to `proof`; use a stable proof identifier on each ticket. A required unchecked ticket is invalid until checked. Disabled tickets are omitted; resetting the form restores the initial checked state. A user toggle emits a composed, bubbling `mezzotint-ticket` with `{queued,value}`; setting the property is silent. The stamp and seal are decorative. [Try the isolated route](./impression-ticket/).
+
+## Check the packages
 
 ```sh
 npm test
@@ -42,6 +61,6 @@ npm run test:packages
 CHROME_PATH=/path/to/chromium npm run test:browser
 ```
 
-The packaging test verifies both local tarballs by offline installation. No package registry, Pages site, or hosted release has been published.
+The packaging test verifies the three local component tarballs and the umbrella tarball by offline installation. No package registry, Pages site, or hosted release has been published.
 
-[Architecture](./docs/ARCHITECTURE.md) · [Project notice](./NOTICE.md) · [MIT](./LICENSE)
+[Architecture](./docs/ARCHITECTURE.md) · [Accessibility](./docs/ACCESSIBILITY.md) · [Project notice](./NOTICE.md) · [MIT](./LICENSE)
