@@ -9,6 +9,8 @@
     "type": "git",
     "url": "https://github.com/brajesh31-dev/mezzotint-rail-ui.git"
   },
+  "homepage": "https://brajesh31-dev.github.io/mezzotint-rail-ui/",
+  "sideEffects": true,
   "exports": {
     ".": "./mezzotint-rail-ui.js",
     "./crop-chase": "./crop-chase/crop-chase.js",
@@ -21,12 +23,14 @@
     "proof-rack/proof-rack.js",
     "impression-ticket/impression-ticket.js",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "NOTICE.md"
   ],
   "engines": {
     "node": ">=22"
   },
   "scripts": {
+    "build": "node tools/build.mjs",
     "test": "node --test tests/contracts.test.mjs",
     "test:browser": "node tests/chromium.mjs",
     "test:packages": "node tests/packages.mjs"
