@@ -6,6 +6,8 @@ An original print-layout instrument set. Crop Chase edits a crop, Proof Rack reo
 
 [Live gallery](https://brajesh31-dev.github.io/mezzotint-rail-ui/) · [Architecture](docs/ARCHITECTURE.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Release guide](RELEASE.md)
 
+[![Gallery verification](https://github.com/brajesh31-dev/mezzotint-rail-ui/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/brajesh31-dev/mezzotint-rail-ui/actions/workflows/pages.yml)
+
 ## Contents
 
 - [Open a proof](#open-a-proof)
@@ -23,7 +25,7 @@ Serve the repository root with a static server; no build or dependency install i
 python3 -m http.server 8000
 ```
 
-Try either the gallery or the [isolated Crop Chase route](./crop-chase/). The copper handles accept pointer or touch. The four native ranges work with touch, mouse, and the keyboard. The small proof always displays the selected artwork area without the crop overlay.
+Open <http://localhost:8000/> for the gallery or <http://localhost:8000/crop-chase/> for the crop editor. The copper handles accept pointer or touch. The four native ranges work with touch, mouse, and the keyboard. The small proof always displays the selected artwork area without the crop overlay.
 
 ## Use the crop editor
 
@@ -80,6 +82,6 @@ npm run test:packages
 CHROME_PATH=/path/to/chromium npm run test:browser
 ```
 
-The packaging test verifies the three local component tarballs and the umbrella tarball by offline installation. No package registry, Pages site, or hosted release has been published.
+The packaging test verifies the three local component tarballs and the umbrella tarball by offline installation. The [v1.0.0 release](https://github.com/brajesh31-dev/mezzotint-rail-ui/releases/tag/v1.0.0) includes four package tarballs, a source ZIP and SHA256SUMS. Download the assets into one directory and run `sha256sum -c SHA256SUMS` there before installing a tarball.
 
-[Architecture](./docs/ARCHITECTURE.md) · [Accessibility](./docs/ACCESSIBILITY.md) · [Project notice](./NOTICE.md) · [MIT](./LICENSE)
+[Architecture](./docs/ARCHITECTURE.md) · [Accessibility](./docs/ACCESSIBILITY.md) · [Support](https://github.com/brajesh31-dev/mezzotint-rail-ui/blob/main/SUPPORT.md) · [Contributing](./CONTRIBUTING.md) · [Security](./SECURITY.md) · [Project notice](./NOTICE.md) · [MIT](./LICENSE)
